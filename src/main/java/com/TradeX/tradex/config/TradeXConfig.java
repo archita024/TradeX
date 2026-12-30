@@ -12,8 +12,8 @@ import java.time.Clock;
 public class TradeXConfig {
 
     @Bean
-    public ChargesCalculator chargesCalculator() {
-        return new BrokerageCalculator();
+    public ChargesCalculator chargesCalculator(TradeXProperties properties) {
+        return new BrokerageCalculator(properties);
     }
 
     @Bean
